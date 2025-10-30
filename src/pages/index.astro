@@ -1,16 +1,32 @@
 ---
+import { toBase62 } from "../lib/base62";
+import { links } from "../lib/links";
 
+export const prerender = true;
 ---
 
+<!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+  <head>
+    <meta charset="utf-8" />
+    <title>Nexus</title>
+  </head>
+  <body>
+    <h1>Nexus</h1>
+    <ul>
+      {
+        links.map((link, index) => {
+          const redirect = toBase62(index);
+          return (
+            <li>
+              <p>
+                [<a href={toBase62(index)}>/{redirect}</a>]
+                <a href={link}>{link}</a>
+              </p>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </body>
 </html>

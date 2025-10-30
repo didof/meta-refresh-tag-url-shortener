@@ -1,0 +1,45 @@
+---
+import { toBase62 } from "../../lib/base62";
+import { links } from "../../lib/links";
+
+// This ensures all paths are generated at build time
+export const prerender = true;
+
+export async function getStaticPaths() {
+  return links.map((link, index) => {
+    return {
+      params: {
+        id: toBase62(index),
+      },
+      props: {
+        // We pass the destination URL as a prop to the page
+        destinationUrl: link,
+      },
+    };
+  });
+}
+
+const { destinationUrl } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecting...</title>
+
+    <meta http-equiv="refresh" content={`0; url=${destinationUrl}`} />
+
+    <link rel="canonical" href={destinationUrl} />
+  </head>
+  <body>
+    <p>
+      Redirecting you to...
+      <a href={destinationUrl}>{destinationUrl}</a>
+    </p>
+    <p>
+      If you are not redirected automatically,
+      <a href={destinationUrl}>click here</a>.
+    </p>
+  </body>
+</html>
